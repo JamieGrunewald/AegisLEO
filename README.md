@@ -32,7 +32,7 @@ The system is designed around two core questions:
 |---|---|
 | Satellite node | Raspberry Pi 5 |
 | Ground station | NVIDIA Jetson Orin Nano Super |
-| RF link | Waveshare SX1262 LoRa HAT (both nodes) |
+| RF link | Waveshare USB-TO-LoRa-HF, SX1262 (USB serial, both nodes) |
 | Adversary node | Kali Linux VM (`darpa-01`) on Proxmox |
 
 The adversary node operates on the same network segment and injects anomalous telemetry (spike, drift and flatline profiles via kali-inj-bridge.py) to exercise the detection pipeline under a post-breach threat model.

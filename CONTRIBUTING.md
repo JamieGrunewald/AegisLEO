@@ -16,7 +16,7 @@ Follow the **Getting Started** section in the root `README.md`. You will need:
 
 - Python 3.10+
 - liboqs + liboqs-python (built from source)
-- The physical hardware (Raspberry Pi 5 + Jetson Orin + SX1262 LoRa HATs) for end-to-end runs. Without hardware, you can still run the pytest suite (`pytest tests/ -q`).
+- The physical hardware (Raspberry Pi 5 + Jetson Orin + Waveshare USB-TO-LoRa-HF (SX1262) modules) for end-to-end runs. Without hardware, you can still run the pytest suite (`pytest tests/ -q`).
 
 ## Reporting Issues
 
