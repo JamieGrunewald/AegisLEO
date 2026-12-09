@@ -121,7 +121,7 @@ AegisLEO/
 - Python 3.10+
 - [liboqs](https://github.com/open-quantum-safe/liboqs) compiled and installed
 - [liboqs-python](https://github.com/open-quantum-safe/liboqs-python) bindings installed
-- Physical hardware (Pi 5 + Jetson Orin + SX1262 LoRa) **or** loopback serial for local testing
+- Physical hardware (Pi 5 + Jetson Orin + SX1262 LoRa) for end-to-end runs; the pytest suite runs without hardware
 
 ### Install
 

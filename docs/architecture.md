@@ -2,7 +2,7 @@
 
 ## Overview
 
-AegisLEO is a hardware-in-the-loop testbed that simulates a satellite telemetry downlink with post-quantum cryptographic protection and ML-based anomaly detection. The system comprises three physical nodes and one adversary node, connected over a real RF link.
+AegisLEO is a hardware-in-the-loop testbed that simulates a satellite telemetry downlink with post-quantum cryptographic protection and ML-based anomaly detection. The system comprises two physical nodes connected over a real LoRa RF link, plus an adversary node (a Kali Linux VM) that injects frames into the ground station's receive path.
 
 ![AegisLEO v1 System Architecture](images/aegisleo-architecture.png)
 
@@ -13,7 +13,7 @@ AegisLEO is a hardware-in-the-loop testbed that simulates a satellite telemetry 
 ## Node Roles
 
 ### Satellite Node — Raspberry Pi 5
-Generates synthetic telemetry, performs ML-KEM encapsulation for session establishment, signs packet cores with ML-DSA-65, encrypts with AES-256-GCM, applies CCSDS-inspired framing and chunking, and transmits over LoRa.
+Generates synthetic telemetry, performs ML-KEM encapsulation for session establishment (in a signed session_init packet), encrypts each CCSDS-inspired telemetry frame with AES-256-GCM, signs the resulting ciphertext packet with ML-DSA-65, then chunks and transmits it over LoRa.
 
 Primary code: `satellite/transmitter.py`, `crypto/`
 
@@ -31,27 +31,20 @@ Primary code: `adversary/kali-inj-bridge.py` and related tools
 
 ## End-to-End Data Flow
 
----
-
-## Data Flow
-
 ```
 [Telemetry sample]
        │
        ▼
-[ML-KEM-1024 session key exchange]  ← one-time per session
+[CCSDS-inspired frame: version, APID, sequence, timestamp, payload]
        │
        ▼
-[ML-DSA-65 sign packet core]
+[AES-256-GCM encrypt with session key]   (key from signed ML-KEM-1024
+       │                                   session_init, once per session)
+       ▼
+[ML-DSA-65 sign packet core: session_id, nonce, ciphertext]
        │
        ▼
-[AES-256-GCM encrypt with session key]
-       │
-       ▼
-[CCSDS Space Packet framing]
-       │
-       ▼
-[Chunk + byte-stuff for LoRa MTU]
+[zlib + base64, chunk, byte-stuff for LoRa MTU]
        │
     LoRa RF
        │
@@ -97,7 +90,7 @@ Byte-stuffing ensures `0x7E`, `0x7F`, and `0x7D` never appear raw in the length 
 ## Design Principles
 
 - Cryptographic verification and behavioral anomaly detection are independent layers.
-- All security-relevant constants and key material are kept out of version control.
+- All key material is kept out of version control (`keys/`, `dev_secrets/` are git-ignored).
 - The testbed prioritizes measurability and adversarial realism over production polish.
 - Hardware choices (Pi 5 + Jetson Orin + SX1262) were selected to force confrontation with real resource and RF constraints.
 ## v2.0 Planned Changes
