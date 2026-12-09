@@ -203,7 +203,6 @@ pytest tests/ -v
 - [ ] GNU Radio integration for Doppler shift and AWGN channel modeling
 - [ ] InfluxDB + Grafana observability stack for real-time ThreatScore dashboards
 - [ ] Hailo-10H accelerator for on-board LLM-assisted anomaly explanation
-- [ ] IEEE Aerospace 2027 paper submission
 
 ---
 
