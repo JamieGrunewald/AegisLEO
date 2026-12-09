@@ -54,3 +54,6 @@ third_party/
 # Data directories (generated at runtime)
 # ------------------------
 data/
+
+# Ground station runtime state (seen-session ledger)
+groundstation/state/
