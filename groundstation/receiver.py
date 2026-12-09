@@ -59,6 +59,7 @@ from crypto.aes_gcm import decrypt
 from crypto.key_manager import KeyManager
 from crypto.mldsa_signatures import verify, b64d
 from groundstation.replay_window import ReplayWindow
+from groundstation.session_guard import SeenSessionLedger, check_freshness
 from models.runtime_detector import RuntimeDetector
 from groundstation.feature_logger import FeatureLogger
 
@@ -98,8 +99,8 @@ FRAME_ESC_XOR = 0x20   # XOR mask: 0x7E->0x5E, 0x7F->0x5F, 0x7D->0x5D
 # Maximum JSON payload size inside one transport frame.
 MAX_FRAME_JSON_BYTES = 4096
 
-TELEMETRY_TTL_SECONDS = 30.0
-SESSION_INIT_TTL_SECONDS = 120
+# Reassembly TTLs live in groundstation/reassembly.py only.
+# (A drifted duplicate here once caused the session-init reset bug.)
 
 MAX_MISSING_PER_NACK = 36   
 
@@ -153,6 +154,7 @@ key_manager = KeyManager()
 detector = RuntimeDetector()
 
 sessions: dict[str, object] = {}
+seen_sessions = SeenSessionLedger()
 replay_windows: dict[str, ReplayWindow] = {}
 
 
@@ -322,9 +324,6 @@ def send_nack(session_id: str, missing: list[int], message_id: int | None = None
     if DEBUG_ACKS:
         print(f"[GROUND][NACK] sid={session_id} mid={message_id} missing={compact_missing}")
 
-
-def get_reassembly_ttl(message_id: int | None) -> float:
-    return SESSION_INIT_TTL_SECONDS if message_id is None else TELEMETRY_TTL_SECONDS
 
 def add_transport_chunk(packet: dict[str, Any]) -> tuple[str, int | None, str] | None:
     """
@@ -639,6 +638,7 @@ while True:
                         "spacecraft_id": packet["spacecraft_id"],
                         "session_id": packet["session_id"],
                         "kem_ciphertext": packet["kem_ciphertext"],
+                        "created_ts": packet["created_ts"],
                     }
 
                     is_valid_signature = verify(
@@ -654,10 +654,22 @@ while True:
                         continue
 
                     session_id = packet["session_id"]
+                    created_ts = float(packet["created_ts"])
 
                     if session_id in sessions:
                         print(f"[GROUND] INFO: session already exists ({session_id})")
                         send_ack(session_id, message_id)
+                        continue
+
+                    freshness = check_freshness(created_ts)
+                    if not freshness.accepted:
+                        print(f"[GROUND] REJECTED: session_init {freshness.reason} ({session_id})")
+                        send_nack(session_id=session_id, message_id=message_id, missing=[0])
+                        continue
+
+                    if session_id in seen_sessions:
+                        print(f"[GROUND] REJECTED: session_init replay, session already used ({session_id})")
+                        send_nack(session_id=session_id, message_id=message_id, missing=[0])
                         continue
 
                     dlog("GROUND", "SESSION_INIT_RX", "Received signed session-init", session=session_id)
@@ -667,8 +679,12 @@ while True:
                         receiver_private_key=RECEIVER_KEM_PRIVATE_KEY,
                         session_id=session_id,
                     )
+                    # Anchor expiry to the signed creation time, not arrival time.
+                    session.created_at = created_ts
+                    session.expires_at = created_ts + key_manager.session_ttl_seconds
 
                     sessions[session_id] = session
+                    seen_sessions.record(session_id, created_ts)
                     replay_windows[session_id] = ReplayWindow(window_size=64)
 
                     dlog("GROUND", "SESSION_ESTABLISHED", "Receiver session established", session=session_id)

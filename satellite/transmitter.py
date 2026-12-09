@@ -801,6 +801,9 @@ session_init_core = {
     "spacecraft_id": SPACECRAFT_ID,
     "session_id": session.session_id,
     "kem_ciphertext": b64e(kem_ciphertext),
+    # Signed creation time: lets the ground station reject replayed
+    # session_init packets (see groundstation/session_guard.py).
+    "created_ts": session.created_at,
 }
 
 session_init_signature = sign(
