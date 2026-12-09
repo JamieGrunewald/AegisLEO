@@ -217,7 +217,8 @@ pytest tests/ -v
 | [docs/protocol_spec.md](docs/protocol_spec.md) | Packet types, session state machine, CCSDS alignment |
 | [docs/RESULTS.md](docs/RESULTS.md) | Measured sizes, latencies, anomaly scores, and observations |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to run, report issues, and contribute |
-| [docs/AegisLEO_CypherCon9_2026.pdf](docs/AegisLEO_CypherCon9_2026.pdf) | CypherCon 9 talk slides (April 2026, Milwaukee) |
+| [docs/AegisLEO_CypherCon9_2026.pdf](docs/AegisLEO_CypherCon9_2026.pdf) | CypherCon 9 talk slides as presented (April 2026, Milwaukee) |
+| [docs/AegisLEO_CypherCon9_2026_rev-Dec2026.pdf](docs/AegisLEO_CypherCon9_2026_rev-Dec2026.pdf) | Revised slides (Dec 2026): corrected figures, updated PQC context, model provenance |
 
 ---
 
