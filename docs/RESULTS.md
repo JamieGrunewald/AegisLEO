@@ -36,6 +36,9 @@ The conclusions do not depend on which model is used: nominal telemetry (0.94–
 
 ## Link Behavior
 
+- Radios: Waveshare USB-TO-LoRa-HF (SX1262), LoRa SF7, 125 kHz bandwidth
+- The CypherCon 9 runs used the modules at 868 MHz. Since 868 MHz is the European band, the modules are now configured for the US 915 MHz band (channel 65, 17 dBm), confirmed by reading both modules' settings in December 2026
+
 - Operated successfully under approximately 20 % packet loss
 - Session initialization completed across multiple NACK rounds
 - 12 of 16 telemetry packets delivered over 94 minutes of operation in the captured run
