@@ -17,29 +17,33 @@ Classical key exchange (RSA, ECDH) and digital signatures (ECDSA) are vulnerable
 
 **ML-KEM-1024** (Module Lattice Key Encapsulation Mechanism) replaces ECDH for session key establishment. The ground station generates a KEM keypair; the satellite encapsulates a shared secret to the ground station's public key. The shared secret is fed into HKDF-SHA256 to derive the AES-256 session key.
 
-**ML-DSA-65** (Module Lattice Digital Signature Algorithm) replaces ECDSA for packet authentication. The satellite holds a long-term signing keypair. Each telemetry packet's canonical JSON core is signed before encryption. The ground station verifies the signature after decryption.
+**ML-DSA-65** (Module Lattice Digital Signature Algorithm) replaces ECDSA for authentication. The satellite holds a long-term signing keypair. It signs the `session_init` packet (binding the KEM ciphertext to the session and spacecraft IDs) and, for every telemetry packet, signs the canonical JSON of the packet core *after* encryption: session ID, nonce and ciphertext. The ground station verifies the signature *before* decrypting, so forged frames never reach AES or the ML layer.
 
-**AES-256-GCM** provides authenticated symmetric encryption. The AEAD tag catches any bit-level tampering that survives the signature check (e.g. ciphertext manipulation before decryption).
+**AES-256-GCM** provides confidentiality plus a second integrity check under the session key. The spacecraft ID is bound as associated data (AAD), and each packet uses a fresh random 96-bit nonce.
+
+Both ML-KEM and ML-DSA are lattice-based, so a single advance against module-lattice problems could weaken both. The independent behavioral layer exists partly for that reason.
 
 ---
 
 ## Key Lifecycle
 
 ```
-Boot / session start:
-  Ground station generates ML-KEM-1024 keypair
-  Public key is pre-provisioned to the satellite (out-of-band)
+Provisioning (once, tools/):
+  Ground station ML-KEM-1024 keypair generated (bootstrap_receiver_session.py)
+  Satellite ML-DSA-65 keypair generated (generate_keys.py)
+  Public keys copied out-of-band to the other node
 
 Per session:
   Satellite performs ML-KEM encapsulation → (ciphertext, shared_secret)
-  Satellite sends ciphertext inside a session_init packet
-  Ground station decapsulates → shared_secret
-  Both sides derive AES-256 key via HKDF-SHA256(shared_secret, salt, info)
+  Satellite signs and sends the ciphertext inside a session_init packet
+  Ground station verifies the signature, then decapsulates → shared_secret
+  Both sides derive the AES-256 key via
+    HKDF-SHA256(shared_secret, salt=none, info="AegisLEO-AES256-Session-Key")
 
 Per packet:
-  Satellite signs canonical JSON of the packet core with ML-DSA-65
-  Satellite encrypts the signed packet with the session AES key
-  Ground station decrypts, then verifies the ML-DSA-65 signature
+  Satellite encrypts the telemetry frame with AES-256-GCM (AAD = spacecraft ID)
+  Satellite signs the packet core (session_id, nonce, ciphertext) with ML-DSA-65
+  Ground station verifies the signature, then decrypts
 ```
 
 ### Key Storage
@@ -86,10 +90,11 @@ Benchmark scripts live in `experiments/`.
 | Threat                              | Mitigation                                      |
 |-------------------------------------|-------------------------------------------------|
 | Passive eavesdropping               | AES-256-GCM                                     |
-| Quantum key recovery                | ML-KEM-1024                                     |
+| Quantum key recovery                | ML-KEM-1024 (assumes module-lattice problems stay hard) |
 | Packet forgery                      | ML-DSA-65 signatures                            |
-| Replay                              | Sliding replay window                           |
+| Packet replay within a session      | Per-session sliding replay window (64 sequence numbers) |
+| Session replay after ground restart | Known v1 gap; fix in PR #3 (signed timestamp + seen-session ledger) |
 | Behavioral anomaly (crypto passes)  | Independent sequence autoencoder                |
 | Harvest-now-decrypt-later           | Post-quantum session keys                       |
 
-The cryptographic layer and the ML anomaly layer are intentionally independent. Compromise or bypass of one does not disable the other.
+The cryptographic layer and the ML anomaly layer are intentionally independent. Compromise or bypass of one does not disable the other. The two PQC primitives, however, share a lattice foundation and are not independent of each other.
