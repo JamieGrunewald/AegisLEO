@@ -4,7 +4,9 @@
 
 AegisLEO is a hardware-in-the-loop testbed that simulates a satellite telemetry downlink with post-quantum cryptographic protection and ML-based anomaly detection. The system comprises three physical nodes and one adversary node, connected over a real RF link.
 
-![AegisLEO System Architecture](images/aegisleo-architecture.jpg)
+![AegisLEO v1 System Architecture](images/aegisleo-architecture.png)
+
+*Editable source: [aegisleo-architecture.svg](images/aegisleo-architecture.svg)*
 
 ---
 
@@ -16,12 +18,12 @@ Generates synthetic telemetry, performs ML-KEM encapsulation for session establi
 Primary code: `satellite/transmitter.py`, `crypto/`
 
 ### Ground Station — NVIDIA Jetson Orin Nano Super
-Receives and reassembles chunks, verifies signatures, decrypts, checks the replay window, scores telemetry with the sequence autoencoder, computes a composite ThreatScore, and returns ACK/NACK.
+Receives and reassembles chunks, verifies signatures, decrypts, checks the replay window, scores telemetry with the sequence autoencoder, and returns ACK/NACK. (A composite ThreatScore is planned for v2.0.)
 
 Primary code: `groundstation/receiver.py`, `groundstation/reassembly.py`, `models/runtime_detector.py`
 
 ### Adversary Node — Kali Linux VM
-Injects forged, replayed, or anomalous frames to exercise both the cryptographic and behavioral detection layers under post-breach conditions. The adversary does not possess the satellite’s ML-DSA private key.
+Injects forged frames (invalid signature) and anomalous telemetry (spike, drift and flatline profiles via `kali-inj-bridge.py`) to exercise both the cryptographic and behavioral detection layers under post-breach conditions. Replay, fuzzing and MITM tooling are v2.0 stubs. The adversary does not possess the satellite’s ML-DSA private key.
 
 Primary code: `adversary/kali-inj-bridge.py` and related tools
 
@@ -57,25 +59,22 @@ Primary code: `adversary/kali-inj-bridge.py` and related tools
 [Reassemble chunks]
        │
        ▼
-[Verify ML-DSA-65 signature]  ── FAIL ──▶ ThreatScore = 1.0, NACK
+[Verify ML-DSA-65 signature]  ── FAIL ──▶ reject, NACK
        │ PASS
        ▼
 [AES-256-GCM decrypt]
        │
        ▼
-[Replay window check]  ── REPLAY ──▶ ThreatScore += 0.1
+[Replay window check]  ── REPLAY ──▶ reject, NACK
        │ FRESH
        ▼
-[Autoencoder anomaly score]
+[Autoencoder anomaly score]  ── ABOVE THRESHOLD ──▶ log ANOMALY
        │
        ▼
-[Composite ThreatScore]
-  crypto_verdict × 0.6
-  + ml_score     × 0.3
-  + replay_flag  × 0.1
-       │
-       ▼
-[ACK / NACK → satellite]
+[ACK → satellite]
+
+(v2.0 plan: combine the three verdicts into a composite ThreatScore,
+ proposed weights crypto 0.6 · ML 0.3 · replay 0.1)
 ```
 
 ---

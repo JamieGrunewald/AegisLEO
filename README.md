@@ -56,9 +56,9 @@ All post-quantum primitives are provided by [liboqs](https://github.com/open-qua
 
 A PyTorch sequence autoencoder is trained on nominal telemetry to establish a baseline reconstruction error profile. At runtime, each decrypted telemetry frame is scored against the model. Frames that pass signature verification but exhibit reconstruction error above threshold are flagged as behavioral anomalies.
 
-The composite **ThreatScore** weights three signals:
+In v1 each layer gives its own verdict: frames with an invalid signature or a replayed sequence number are rejected (NACK), and the autoencoder logs anomalous telemetry. A composite **ThreatScore** combining these is planned for v2.0, with these proposed weights:
 
-| Signal | Weight |
+| Signal | Proposed weight |
 |---|---|
 | Cryptographic verdict | 0.6 |
 | ML anomaly score | 0.3 |
