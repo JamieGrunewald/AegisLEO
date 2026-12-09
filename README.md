@@ -15,7 +15,9 @@
 
 ## What it is
 
-AegisLEO is a research testbed for evaluating post-quantum cryptographic protections applied to satellite telemetry in a realistic adversarial environment. It implements a full ground-to-satellite link using physical LoRa radio hardware, with a dedicated adversary node that injects spoofed and replayed CCSDS packets to simulate real attack scenarios. The working system was demonstrated at home; screenshots and recorded metrics were presented at CypherCon 9.
+AegisLEO is a research testbed for evaluating post-quantum cryptographic protections applied to satellite telemetry in a realistic adversarial environment. It implements a full ground-to-satellite link using physical LoRa radio hardware,with a dedicated adversary node that injects anomalous telemetry to exercise the detection pipeline. Replay, MITM and fuzzing tools are v2.0 stubs. The working system was demonstrated at home; screenshots and recorded metrics were presented at CypherCon 9.
+
+> **Update — December 2026:** v1 (this branch) is the working build used for the CypherCon 9 results. v2.0 items in the roadmap are planned, not yet implemented. Following NSA/CISA/ONCD's Dec 2, 2026 guidance on AI-driven research into the lattice problems behind ML-KEM and ML-DSA, crypto-agility is a priority for future work. Full write-up: [Building AegisLEO on Medium](https://medium.com/@jamiegrunewald/building-aegisleo-post-quantum-cryptography-for-satellite-telemetry-in-a-home-lab-52068a8edf2e)
 
 The system is designed around two core questions:
 
@@ -33,7 +35,7 @@ The system is designed around two core questions:
 | RF link | Waveshare SX1262 LoRa HAT (both nodes) |
 | Adversary node | Kali Linux VM (`darpa-01`) on Proxmox |
 
-The adversary node operates on the same network segment and injects malformed, replayed, and spoofed CCSDS Space Packet Protocol frames to exercise the detection pipeline under realistic threat conditions.
+The adversary node operates on the same network segment and injects anomalous telemetry (spike, drift and flatline profiles via kali-inj-bridge.py) to exercise the detection pipeline under a post-breach threat model.
 
 ---
 
@@ -176,7 +178,7 @@ python -m models.generate_normal_dataset
 python -m models.train_seq_autoencoder
 ```
 
-Trained model saved to `models/seq_autoencoder.pt`. Update `config/telemetry.yaml` with the output threshold.
+Hardware-in-the-loop post-quantum satellite telemetry security testbed (ML-KEM-1024, ML-DSA-65, LoRa, ML anomaly detection)
 
 ### Run tests
 
