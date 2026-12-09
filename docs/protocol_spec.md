@@ -105,7 +105,7 @@ The satellite retransmits only the missing chunks listed in the NACK.
 
 ## Session State Machine
 
-![AegisLEO Sessnion State Machine](images/aegisleo-sessionstate.png)
+![AegisLEO Session State Machine](images/aegisleo-sessionstate.png)
 
 ---
 
@@ -117,6 +117,6 @@ Packet structure is inspired by the CCSDS Space Packet Protocol (CCSDS 133.0-B-2
 
 ## Replay Protection
 
-The ground station maintains a sliding window of recently seen `(session_id, sequence)` pairs. Packets with a sequence number outside the window or already seen are rejected and contribute to the ThreatScore replay component (weight 0.1).
+The ground station maintains a sliding window of recently seen `(session_id, sequence)` pairs. Packets with a sequence number outside the window or already seen are rejected with a NACK. (In the planned v2.0 composite ThreatScore, replay status would carry a proposed weight of 0.1.)
 
 Window implementation: `groundstation/replay_window.py`

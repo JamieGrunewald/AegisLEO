@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" viewBox="0 0 1280 850">
+<defs>
+<marker id="ah-2e7d32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ah-1565c0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker>
+<marker id="ah-c62828" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="850" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="640.0" y="34" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#111827" text-anchor="middle" style="">AegisLEO v1 — hardware-in-the-loop PQC telemetry testbed</text>
+<rect x="30" y="56" width="470" height="474" rx="14" fill="#f1f8f1" stroke="#2e7d32" stroke-width="2"/>
+<text x="265.0" y="92" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32" text-anchor="middle" style="">SATELLITE NODE</text>
+<text x="265.0" y="116" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#2e7d32" text-anchor="middle" style="">Raspberry Pi 5</text>
+<text x="54" y="148" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="start" style="">SESSION INIT · ONCE PER SESSION</text>
+<rect x="50" y="158" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="175.0" r="5" fill="#2e7d32"/>
+<text x="84" y="180" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">ML-KEM-1024 encapsulate</text>
+<text x="468" y="180" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">FIPS 203</text>
+<rect x="50" y="198" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="215.0" r="5" fill="#2e7d32"/>
+<text x="84" y="220" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">HKDF-SHA256 → session key</text>
+<rect x="50" y="238" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="255.0" r="5" fill="#2e7d32"/>
+<text x="84" y="260" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">ML-DSA-65 sign session_init</text>
+<text x="468" y="260" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">FIPS 204</text>
+<text x="54" y="296" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="start" style="">EVERY TELEMETRY PACKET</text>
+<rect x="50" y="306" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="323.0" r="5" fill="#2e7d32"/>
+<text x="84" y="328" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">AES-256-GCM encrypt</text>
+<rect x="50" y="346" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="363.0" r="5" fill="#2e7d32"/>
+<text x="84" y="368" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">ML-DSA-65 sign ciphertext</text>
+<rect x="50" y="386" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="403.0" r="5" fill="#2e7d32"/>
+<text x="84" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">CCSDS-style framing</text>
+<text x="468" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">chunked</text>
+<rect x="50" y="426" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="68" cy="443.0" r="5" fill="#2e7d32"/>
+<text x="84" y="448" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">LoRa TX</text>
+<text x="468" y="448" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">SX1262</text>
+<rect x="780" y="56" width="470" height="474" rx="14" fill="#eef4fc" stroke="#1565c0" stroke-width="2"/>
+<text x="1015.0" y="92" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1565c0" text-anchor="middle" style="">GROUND STATION</text>
+<text x="1015.0" y="116" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#1565c0" text-anchor="middle" style="">NVIDIA Jetson Orin Nano Super</text>
+<text x="804" y="148" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="start" style="">SESSION INIT · ONCE PER SESSION</text>
+<rect x="800" y="158" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="175.0" r="5" fill="#1565c0"/>
+<text x="834" y="180" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">ML-DSA-65 verify session_init</text>
+<rect x="800" y="198" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="215.0" r="5" fill="#1565c0"/>
+<text x="834" y="220" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">ML-KEM-1024 decapsulate</text>
+<rect x="800" y="238" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="255.0" r="5" fill="#1565c0"/>
+<text x="834" y="260" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">HKDF-SHA256 → session key</text>
+<text x="804" y="296" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="start" style="">EVERY TELEMETRY PACKET · IN THIS ORDER</text>
+<rect x="800" y="306" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="323.0" r="5" fill="#1565c0"/>
+<text x="834" y="328" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">Chunk reassembly</text>
+<text x="1218" y="328" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">NACK on loss</text>
+<rect x="800" y="346" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="363.0" r="5" fill="#1565c0"/>
+<text x="834" y="368" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">ML-DSA-65 verify</text>
+<text x="1218" y="368" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">forgeries dropped</text>
+<rect x="800" y="386" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="403.0" r="5" fill="#1565c0"/>
+<text x="834" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">AES-256-GCM decrypt</text>
+<rect x="800" y="426" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="443.0" r="5" fill="#1565c0"/>
+<text x="834" y="448" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">Replay window check</text>
+<text x="1218" y="448" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">sequence</text>
+<rect x="800" y="466" width="430" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="818" cy="483.0" r="5" fill="#1565c0"/>
+<text x="834" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">Autoencoder scoring → verdict</text>
+<text x="1218" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">threshold</text>
+<line x1="514" y1="210" x2="766" y2="210" stroke="#1565c0" stroke-width="2.5" marker-end="url(#ah-1565c0)"/>
+<text x="640.0" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle" style="">LoRa RF link · 868 MHz</text>
+<text x="640.0" y="236" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#374151" text-anchor="middle" style="">session_init (6,716 B · 42 chunks)</text>
+<text x="640.0" y="254" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#374151" text-anchor="middle" style="">then encrypted, signed telemetry</text>
+<line x1="766" y1="330" x2="514" y2="330" stroke="#1565c0" stroke-width="2.5" marker-end="url(#ah-1565c0)"/>
+<text x="640.0" y="312" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1565c0" text-anchor="middle" style="">ACK / NACK</text>
+<text x="640.0" y="356" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#374151" text-anchor="middle" style="">selective chunk retransmission</text>
+<rect x="395" y="580" width="490" height="240" rx="14" fill="#fdf0f0" stroke="#c62828" stroke-width="2"/>
+<text x="640.0" y="612" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#c62828" text-anchor="middle" style="">ADVERSARY NODE</text>
+<text x="640.0" y="634" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#c62828" text-anchor="middle" style="">Kali Linux VM on Proxmox · post-breach, same network segment</text>
+<text x="419" y="658" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="start" style="">IMPLEMENTED (kali-inj-bridge.py)</text>
+<rect x="415" y="668" width="450" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="433" cy="685.0" r="5" fill="#c62828"/>
+<text x="449" y="690" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">Telemetry injection</text>
+<text x="853" y="690" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">spike · drift · flatline</text>
+<rect x="415" y="708" width="450" height="34" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<circle cx="433" cy="725.0" r="5" fill="#c62828"/>
+<text x="449" y="730" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start" style="">Forged frames</text>
+<text x="853" y="730" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end" style="">invalid ML-DSA signature</text>
+<text x="419" y="760" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#9ca3af" text-anchor="start" style="">PLANNED · v2.0 (NOT IMPLEMENTED)</text>
+<rect x="415" y="770" width="450" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="640.0" y="792" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9ca3af" text-anchor="middle" style="">Replay attack · Packet fuzzer · MITM proxy</text>
+<polyline points="885,610 1015.0,610 1015.0,538" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah-c62828)"/>
+<text x="1027.0" y="560" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#c62828" text-anchor="start" style="">injected frames</text>
+<text x="1027.0" y="576" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#c62828" text-anchor="start" style="">TCP / serial into the</text>
+<text x="1027.0" y="592" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#c62828" text-anchor="start" style="">ground station receive path</text>
+<rect x="30" y="580" width="335" height="240" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="610" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start" style="">Design notes</text>
+<text x="50" y="636" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">Signature is checked before decryption,</text>
+<text x="50" y="653" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">so forged frames never reach AES or ML.</text>
+<text x="50" y="670" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style=""></text>
+<text x="50" y="687" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">The autoencoder scores payload values</text>
+<text x="50" y="704" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">independently of crypto: validly signed</text>
+<text x="50" y="721" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">but physically impossible telemetry is</text>
+<text x="50" y="738" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">still flagged.</text>
+<text x="50" y="755" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style=""></text>
+<text x="50" y="772" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">ML-KEM and ML-DSA both rest on lattice</text>
+<text x="50" y="789" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#374151" text-anchor="start" style="">math; ML is the independent backstop.</text>
+<rect x="920" y="650" width="330" height="170" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="940" y="678" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start" style="">Legend</text>
+<line x1="940" y1="702" x2="990" y2="702" stroke="#1565c0" stroke-width="2.5"/>
+<text x="1002" y="707" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" style="">LoRa RF communication</text>
+<line x1="940" y1="732" x2="990" y2="732" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1002" y="737" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" style="">Adversary injection path</text>
+<rect x="940" y="752" width="50" height="22" rx="4" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1002" y="768" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start" style="">Planned, not implemented</text>
+<text x="940" y="802" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start" style="">Libraries: liboqs (PQC), cryptography (AES/HKDF)</text>
+</svg>
