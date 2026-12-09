@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fb"/><stop offset="1" stop-color="#e6ecf4"/></linearGradient>
+<linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eaf3"/><stop offset="1" stop-color="#d6e0ec"/></linearGradient>
+<linearGradient id="pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eef8"/></linearGradient>
+<radialGradient id="globe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fd6ff"/><stop offset=".55" stop-color="#3b84d6"/><stop offset="1" stop-color="#173f7a"/></radialGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7fd6"/><stop offset="1" stop-color="#173f7a"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9eef5"/><stop offset="1" stop-color="#a9b8cc"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f9"/><stop offset="1" stop-color="#9fb0c6"/></linearGradient>
+<filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3.5"/></filter>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#5b6f8a" flood-opacity=".18"/></filter>
+<pattern id="hex" width="84" height="48.5" patternUnits="userSpaceOnUse"><path d="M14,0 L42,0 L56,24.25 L42,48.5 L14,48.5 L0,24.25 z" fill="none" stroke="#d3dce8" stroke-width="1.2"/></pattern>
+</defs>
+<rect width="1360" height="860" fill="url(#bg)"/>
+<rect width="1360" height="860" fill="url(#hex)" opacity=".55"/>
+<rect x="70" y="50" width="1220" height="760" rx="24" fill="#f8fafd" stroke="#cfd8e4" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="110" y="86" width="1140" height="56" rx="10" fill="url(#hdr)"/>
+<text x="470" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1d3a5f" text-anchor="middle">Satellite</text>
+<text x="950" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1d3a5f" text-anchor="middle">Ground Station</text>
+<line x1="720" y1="86" x2="720" y2="774" stroke="#b9c6d6" stroke-width="1.6"/>
+<g transform="translate(185,205) rotate(-28)">
+<rect x="-92" y="-15" width="66" height="30" rx="2" fill="url(#panel)" stroke="#16325c" stroke-width="2.2"/>
+<line x1="-75.5" y1="-15" x2="-75.5" y2="15" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="-59.0" y1="-15" x2="-59.0" y2="15" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="-42.5" y1="-15" x2="-42.5" y2="15" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="-92" y1="0" x2="-26" y2="0" stroke="#9cc7ff" stroke-width="1"/>
+<rect x="26" y="-15" width="66" height="30" rx="2" fill="url(#panel)" stroke="#16325c" stroke-width="2.2"/>
+<line x1="42.5" y1="-15" x2="42.5" y2="15" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="59.0" y1="-15" x2="59.0" y2="15" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="75.5" y1="-15" x2="75.5" y2="15" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="26" y1="0" x2="92" y2="0" stroke="#9cc7ff" stroke-width="1"/>
+<line x1="-26" y1="0" x2="26" y2="0" stroke="#16325c" stroke-width="3"/>
+<rect x="-17" y="-22" width="34" height="44" rx="6" fill="url(#body)" stroke="#16325c" stroke-width="2.2"/>
+<rect x="-9" y="-12" width="18" height="10" rx="2" fill="#f2c94c" opacity=".9"/>
+<path d="M0,22 L0,34" stroke="#16325c" stroke-width="2.5"/>
+<path d="M-11,40 Q0,28 11,40" fill="#cfd8e3" stroke="#16325c" stroke-width="2"/>
+</g>
+<circle cx="200" cy="290" r="24" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M186.8,285.2 q7.199999999999999,-10.8 16.799999999999997,-6.0 q-2.4000000000000004,9.600000000000001 -10.8,13.200000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M202.4,296.0 q8.399999999999999,-2.4000000000000004 13.200000000000001,4.800000000000001 q-6.0,7.199999999999999 -12.0,6.0 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="191.6" cy="279.2" rx="7.199999999999999" ry="3.5999999999999996" fill="#fff" opacity=".45"/>
+<line x1="250" y1="200" x2="405" y2="200" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="250" y1="200" x2="405" y2="200" stroke="#3ab8ff" stroke-width="2.6"/>
+<rect x="405.0" y="181" width="210" height="38" rx="19" fill="url(#pill)" stroke="#9fb3cc" stroke-width="1.6"/>
+<text x="510" y="206" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1d3a5f" text-anchor="middle">signed session_init</text>
+<line x1="615" y1="200" x2="642" y2="200" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="615" y1="200" x2="642" y2="200" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="660" cy="200" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M650.65,196.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M661.7,204.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="654.05" cy="192.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<line x1="678" y1="200" x2="704" y2="200" stroke="#1d3a5f" stroke-width="3"/>
+<path d="M700,191 L716,200 L700,209 z" fill="#1d3a5f"/>
+<text x="510" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="500" fill="#5b6778" text-anchor="middle">ML-KEM-1024 + ML-DSA-65 · 42 chunks</text>
+<path d="M760,169 L770,173 L770,181 Q770,189 760,193 Q750,189 750,181 L750,173 z" fill="#4aa3df" stroke="#1d5f93" stroke-width="1.5"/>
+<path d="M755,181 l4,4 l7,-8" fill="none" stroke="#fff" stroke-width="2.4"/>
+<text x="784" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">verify ML-DSA-65 signature</text>
+<circle cx="755" cy="216" r="6.5" fill="none" stroke="#d99a1e" stroke-width="3.2"/>
+<path d="M761,216 h12 m-4,0 v5 m-4,-5 v4" stroke="#d99a1e" stroke-width="3.2" fill="none"/>
+<text x="784" y="222" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">ML-KEM decapsulate</text>
+<circle cx="757" cy="253" r="8" fill="none" stroke="#3f86d1" stroke-width="3.4" stroke-dasharray="3 2.2"/>
+<circle cx="757" cy="253" r="2.8" fill="#3f86d1"/>
+<circle cx="768" cy="246" r="5.5" fill="none" stroke="#e0a12a" stroke-width="3.4" stroke-dasharray="3 2.2"/>
+<circle cx="768" cy="246" r="1.9249999999999998" fill="#e0a12a"/>
+<text x="784" y="258" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">derive AES session key</text>
+<line x1="1000" y1="296" x2="752" y2="296" stroke="#1d3a5f" stroke-width="3"/>
+<path d="M756,288 L740,296 L756,304 z" fill="#1d3a5f"/>
+<text x="1010" y="302" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1d3a5f" text-anchor="start">ACK</text>
+<line x1="1000" y1="332" x2="752" y2="332" stroke="#7a8798" stroke-width="3"/>
+<path d="M756,324 L740,332 L756,340 z" fill="#7a8798"/>
+<text x="1010" y="338" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#5b6778" text-anchor="start">(NACK if missing or rejected)</text>
+<g transform="translate(1185,205)">
+<path d="M-30,78 L30,78 L22,60 L-22,60 z" fill="url(#steel)" stroke="#16325c" stroke-width="2.2"/>
+<rect x="-9" y="22" width="18" height="40" fill="url(#steel)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M-46,-38 Q-30,40 44,18 Q4,-6 -46,-38 z" fill="url(#steel)" stroke="#16325c" stroke-width="2.4"/>
+<line x1="-10" y1="6" x2="-24" y2="-34" stroke="#16325c" stroke-width="2"/>
+<line x1="-10" y1="6" x2="20" y2="-8" stroke="#16325c" stroke-width="2"/>
+<circle cx="-10" cy="6" r="5" fill="#16325c"/>
+</g>
+<text x="330" y="408" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#5b6778" text-anchor="start">encrypt (AES-256-GCM) → sign (ML-DSA-65)</text>
+<line x1="275" y1="450" x2="275" y2="630" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="275" y1="450" x2="275" y2="630" stroke="#3ab8ff" stroke-width="2.6"/>
+<line x1="275" y1="450" x2="330" y2="450" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="275" y1="450" x2="330" y2="450" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="345" cy="450" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M335.65,446.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M346.7,454.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="339.05" cy="442.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<rect x="364.0" y="431" width="262" height="38" rx="19" fill="url(#pill)" stroke="#9fb3cc" stroke-width="1.6"/>
+<text x="495" y="456" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1d3a5f" text-anchor="middle">telemetry chunk 1/N</text>
+<line x1="626" y1="450" x2="642" y2="450" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="626" y1="450" x2="642" y2="450" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="660" cy="450" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M650.65,446.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M661.7,454.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="654.05" cy="442.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<line x1="678" y1="450" x2="704" y2="450" stroke="#1d3a5f" stroke-width="3"/>
+<path d="M700,441 L716,450 L700,459 z" fill="#1d3a5f"/>
+<line x1="275" y1="520" x2="330" y2="520" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="275" y1="520" x2="330" y2="520" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="345" cy="520" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M335.65,516.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M346.7,524.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="339.05" cy="512.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<rect x="364.0" y="501" width="262" height="38" rx="19" fill="url(#pill)" stroke="#9fb3cc" stroke-width="1.6"/>
+<text x="495" y="526" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1d3a5f" text-anchor="middle">telemetry chunk 2/N</text>
+<line x1="626" y1="520" x2="642" y2="520" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="626" y1="520" x2="642" y2="520" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="660" cy="520" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M650.65,516.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M661.7,524.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="654.05" cy="512.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<line x1="678" y1="520" x2="704" y2="520" stroke="#1d3a5f" stroke-width="3"/>
+<path d="M700,511 L716,520 L700,529 z" fill="#1d3a5f"/>
+<line x1="275" y1="630" x2="330" y2="630" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="275" y1="630" x2="330" y2="630" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="345" cy="630" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M335.65,626.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M346.7,634.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="339.05" cy="622.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<rect x="364.0" y="611" width="262" height="38" rx="19" fill="url(#pill)" stroke="#9fb3cc" stroke-width="1.6"/>
+<text x="495" y="636" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1d3a5f" text-anchor="middle">telemetry chunk N/N</text>
+<line x1="626" y1="630" x2="642" y2="630" stroke="#3ab8ff" stroke-width="7" opacity=".35" filter="url(#blur)"/>
+<line x1="626" y1="630" x2="642" y2="630" stroke="#3ab8ff" stroke-width="2.6"/>
+<circle cx="660" cy="630" r="17" fill="url(#globe)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M650.65,626.6 q5.1,-7.65 11.899999999999999,-4.25 q-1.7000000000000002,6.800000000000001 -7.65,9.350000000000001 z" fill="#5fae6e" opacity=".85"/>
+<path d="M661.7,634.25 q5.949999999999999,-1.7000000000000002 9.350000000000001,3.4000000000000004 q-4.25,5.1 -8.5,4.25 z" fill="#5fae6e" opacity=".85"/>
+<ellipse cx="654.05" cy="622.35" rx="5.1" ry="2.55" fill="#fff" opacity=".45"/>
+<line x1="678" y1="630" x2="704" y2="630" stroke="#1d3a5f" stroke-width="3"/>
+<path d="M700,621 L716,630 L700,639 z" fill="#1d3a5f"/>
+<text x="495" y="584" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1d3a5f" text-anchor="middle">• • •</text>
+<path d="M275,450 M 228,450 L 228,732 L 300,732" fill="none" stroke="#1d3a5f" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+<path d="M228,450 L 263,450" stroke="#1d3a5f" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+<path d="M259,443 L271,450 L259,457 z" fill="#1d3a5f"/>
+<text x="312" y="738" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="16" font-weight="400" fill="#1d3a5f" text-anchor="start">[repeat for each telemetry sample]</text>
+<rect x="750" y="444" width="7" height="6" fill="#3f86d1" rx="1"/>
+<rect x="764" y="436" width="7" height="6" fill="#e05d5d" rx="1"/>
+<rect x="764" y="444" width="7" height="6" fill="#e0a12a" rx="1"/>
+<rect x="764" y="452" width="7" height="6" fill="#3f86d1" rx="1"/>
+<path d="M757,447 h4 M761,439 v16 M761,439 h3 M761,447 h3 M761,455 h3" stroke="#1d3a5f" stroke-width="1.5" fill="none"/>
+<text x="784" y="452" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">reassemble</text>
+<path d="M760,473 L770,477 L770,485 Q770,493 760,497 Q750,493 750,485 L750,477 z" fill="#4aa3df" stroke="#1d5f93" stroke-width="1.5"/>
+<path d="M755,485 l4,4 l7,-8" fill="none" stroke="#fff" stroke-width="2.4"/>
+<text x="784" y="490" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">verify ML-DSA-65</text>
+<text x="948.4" y="490" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#d64545" text-anchor="start">fail → reject</text>
+<path d="M754,520 v-5 a6,6 0 0 1 12,0 v5" fill="none" stroke="#5b6778" stroke-width="2.6"/>
+<rect x="751" y="519" width="18" height="15" rx="3" fill="#e8b33a" stroke="#9a6d10" stroke-width="1.4"/>
+<circle cx="760" cy="526" r="2.2" fill="#6b4a08"/>
+<text x="784" y="528" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">AES-256-GCM decrypt</text>
+<circle cx="760" cy="561" r="10" fill="#fff" stroke="#1d3a5f" stroke-width="2.2"/>
+<path d="M760,555 v6 l4,3" stroke="#1d3a5f" stroke-width="2.2" fill="none"/>
+<text x="784" y="566" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">replay window check</text>
+<text x="976.6" y="566" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#d64545" text-anchor="start">replay → reject</text>
+<path d="M749.0,602.0 A11,11 0 0 1 754.5,592.5" stroke="#d64545" stroke-width="4.5" fill="none"/>
+<path d="M754.5,592.5 A11,11 0 0 1 765.5,592.5" stroke="#e0a12a" stroke-width="4.5" fill="none"/>
+<path d="M765.5,592.5 A11,11 0 0 1 771.0,602.0" stroke="#3fa66a" stroke-width="4.5" fill="none"/>
+<path d="M760,602 L766,594" stroke="#1d3a5f" stroke-width="2.2"/>
+<text x="784" y="604" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1f2a3a" text-anchor="start">autoencoder score</text>
+<text x="957.8" y="604" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#b7791f" text-anchor="start">anomaly → log</text>
+<line x1="1000" y1="648" x2="752" y2="648" stroke="#1d3a5f" stroke-width="3"/>
+<path d="M756,640 L740,648 L756,656 z" fill="#1d3a5f"/>
+<text x="1010" y="654" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#1d3a5f" text-anchor="start">ACK</text>
+<line x1="1000" y1="684" x2="752" y2="684" stroke="#7a8798" stroke-width="3"/>
+<path d="M756,676 L740,684 L756,692 z" fill="#7a8798"/>
+<circle cx="1022" cy="678" r="10" fill="#d64545"/>
+<path d="M1018,674 l8,8 m0,-8 l-8,8" stroke="#fff" stroke-width="2.4"/>
+<text x="1042" y="690" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#5b6778" text-anchor="start">NACK if missing or rejected</text>
+<g transform="translate(1200,560)">
+<path d="M-62,40 L62,40 L54,78 L-54,78 z" fill="url(#steel)" stroke="#16325c" stroke-width="2.2"/>
+<path d="M-70,22 L70,22 L62,40 L-62,40 z" fill="#c9d6e6" stroke="#16325c" stroke-width="2.2"/>
+<rect x="-48" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="-39" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="-30" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="-21" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="-12" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="-3" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="6" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="15" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="24" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="33" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="42" y="27" width="6" height="4" rx="1" fill="#6f86a6"/>
+<rect x="-60" y="-30" width="56" height="44" rx="5" fill="#1f4c86" stroke="#16325c" stroke-width="2.2"/>
+<rect x="-54" y="-24" width="44" height="32" rx="3" fill="#5aa9f0" opacity=".85"/>
+<path d="M-50,-8 h14 M-50,-14 h24 M-50,-2 h20" stroke="#dff0ff" stroke-width="2"/>
+<rect x="4" y="-30" width="56" height="44" rx="5" fill="#1f4c86" stroke="#16325c" stroke-width="2.2"/>
+<rect x="10" y="-24" width="44" height="32" rx="3" fill="#5aa9f0" opacity=".85"/>
+<path d="M14,-8 h14 M14,-14 h24 M14,-2 h20" stroke="#dff0ff" stroke-width="2"/>
+</g>
+</svg>

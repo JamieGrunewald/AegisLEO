@@ -114,9 +114,11 @@ The satellite retransmits only the missing chunks listed in the NACK.
 
 ---
 
-## Session State Machine
+## Session and Telemetry Sequence
 
-![AegisLEO Session State Machine](images/aegisleo-sessionstate.png)
+![AegisLEO v1 session and telemetry sequence](images/aegisleo-sessionstate.png)
+
+*Editable source: [aegisleo-sessionstate.svg](images/aegisleo-sessionstate.svg)*
 
 ---
 
